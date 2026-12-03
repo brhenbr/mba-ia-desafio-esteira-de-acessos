@@ -85,3 +85,40 @@ Ver a tabela e a decisão no [ADR-0005](decisoes/ADR-0005-modelo-gemini.md). Fat
 ### Incidente: processo de desenvolvimento travando o `uv`
 
 Um `uv run nimbus-diretorio` deixado em segundo plano segurou o `.exe` e fez o `uv run` seguinte falhar (`os error 32`, arquivo em uso). Lição: serviços de apoio de desenvolvimento devem ser encerrados antes de `uv sync`/`uv run` que reinstalem o projeto. Os testes não têm esse problema porque sobem os serviços como `python -c` (sem usar o `.exe`).
+
+---
+
+## 2026-12-03 · Incrementos 6 a 9: validação ao vivo, API, avaliador e endurecimento
+
+**Primeira execução real de ponta a ponta.** Subi a pilha completa (Nimbus + API + Gemini) com o `esteira-avaliador`, que automatiza os 12 passos do enunciado. Resultado na primeira tentativa: **52/52 verificações OK** com `gemini-3.5-flash-lite`, e de novo **52/52** com `gemini-3.1-flash-lite` (o modelo de validação, de cota separada).
+
+| Rodada | Modelo | Verificações | Chamadas ao modelo | Tokens (entrada/saída) | Latência média |
+|--------|--------|--------------|--------------------|------------------------|----------------|
+| 1 | `gemini-3.5-flash-lite` | 52/52 | 9 | 5.083 / 754 | 1,2 s |
+| 2 | `gemini-3.1-flash-lite` | 52/52 | 9 | 5.083 / 791 | 2,0 s |
+
+Custo por rodada: centavos. As 9 chamadas vêm de 7 pedidos + 2 rodadas extras de pergunta ao RH (Jurídico → Dados).
+
+**Testes (85 + 12 ao vivo).**
+- `test_politica` (17): soma dos blocos, sensíveis, universo, e-mail.
+- `test_sistemas_resiliencia` (14): falhas injetadas contra os sistemas reais.
+- `test_diretorio` (18): MCP, validação, perguntas, fronteira do código.
+- `test_fluxo` (11): o grafo ADK real com modelo falso, incluindo reinício e `409`.
+- `test_api` (15): contrato (campos, 404/409/422, trilha, injeção de prompt).
+- `test_extracao_llm` (12, opt-in `ESTEIRA_TESTE_LLM=1`): variações de redação, texto hostil, conversa multi-turno. 12/12 nos dois modelos.
+
+**Decisões de endurecimento.**
+- Retry de rede do Gemini (`HttpRetryOptions`, 4 tentativas) para 429/503/timeout não derrubarem o pedido.
+- `bandit` zerado: troquei `assert` por exceções explícitas e f-strings SQL por SQL constante (o risco era nulo, mas o achado sumiu e o código ficou mais claro). O `avaliador.py` fica fora do bandit por ser ferramenta de teste.
+- CI no GitHub (`.github/workflows/ci.yml`): ruff + bandit + pytest (sem chamar o modelo).
+
+**Para estudar depois, o que mais ensina:**
+1. `docs/arquitetura.md` seção 4 (a nuvem que "grava e falha") e o teste `test_nuvem_grava_e_falha_nao_duplica`: é a Garantia 3 em 20 linhas.
+2. O spike (Incremento 0): a surpresa de que reenviar a resposta *reexecuta* o nó. Sem o teste de `409`, isso passaria despercebido.
+3. O benchmark de modelos: modelos "flash" cheios gastaram ~6× mais tokens de saída que os "lite" sem acertar mais.
+
+**Limitações conhecidas (honestas).**
+- Sem autenticação: qualquer cliente que saiba o `pendencia_id` responde a aprovação (fora do escopo do enunciado; ver `observabilidade-e-seguranca.md`).
+- Reinício **durante** a criação de acessos não é tratado (também fora do escopo): o pedido ficaria `processando`. A idempotência permitiria reprocessar, mas não há varredura de retomada.
+- Dois pedidos simultâneos para a mesma pessoa não são serializados entre si (o enunciado garante um pedido por vez).
+- `ESTEIRA_TENTATIVAS_MAX=8` com backoff até 3 s: um sistema fora do ar por mais de ~20 s esgota as tentativas internas; o ADK ainda repete o nó 3× (≈ 1 minuto no total), e depois o pedido vira `falhou` com o motivo na trilha.

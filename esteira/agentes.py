@@ -43,7 +43,14 @@ def criar_extrator(modelo: str | BaseLlm) -> LlmAgent:
         instruction=_instrucao,
         output_schema=PedidoExtraido,
         include_contents="none",
-        generate_content_config=types.GenerateContentConfig(temperature=0),
+        generate_content_config=types.GenerateContentConfig(
+            temperature=0,
+            # Falhas transitórias do Gemini (429/503/timeout) não devem derrubar o pedido.
+            http_options=types.HttpOptions(
+                timeout=60_000,
+                retry_options=types.HttpRetryOptions(attempts=4, initial_delay=1.0, max_delay=8.0, exp_base=2.0),
+            ),
+        ),
     )
 
 

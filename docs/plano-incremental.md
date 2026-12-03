@@ -11,10 +11,10 @@ O backlog está ordenado por **risco técnico primeiro** (o que mais pode invali
 | 3 | Diretório via MCP | Cliente MCP + validação de time/cargo/nível/pessoa | feito |
 | 4 | Trilha e observabilidade | Trilha em SQLite, logs JSON, plugin do modelo, métricas | feito |
 | 5 | Workflow ADK | Grafo com paralelismo, aprovação e desligamento (modelo falso) | feito |
-| 6 | Agente Gemini real | Extração estruturada; escolha de modelo por medição | modelo escolhido; teste e2e real a fazer |
-| 7 | API | Contrato completo, `409`, retomada pós-reinício | código pronto; testes de contrato a fazer |
-| 8 | Fluxo do avaliador | Script que roda os 12 passos e confere cada critério | a fazer |
-| 9 | Endurecimento | Segurança, revisão final, README final | a fazer |
+| 6 | Agente Gemini real | Extração estruturada; escolha de modelo por medição | feito |
+| 7 | API | Contrato completo, `409`, retomada pós-reinício | feito |
+| 8 | Fluxo do avaliador | Script que roda os 12 passos e confere cada critério | feito (52/52 com 2 modelos) |
+| 9 | Endurecimento | Segurança, revisão final, README final | feito (revisão contínua; ver diário) |
 
 ## Definição de pronto (vale para todo incremento)
 

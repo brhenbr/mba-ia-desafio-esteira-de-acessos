@@ -57,4 +57,5 @@ ignore = ["S101", "E501"]
 "tests/**" = ["S", "E501"]
 
 [tool.bandit]
-exclude_dirs = ["nimbus", "testes", "tests", ".venv"]
+# avaliador.py e ferramenta de teste (chama programas locais com argumentos fixos), nao codigo de producao
+exclude_dirs = ["nimbus", "testes", "tests", ".venv", "esteira/avaliador.py"]

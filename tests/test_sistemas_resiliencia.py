@@ -52,9 +52,9 @@ async def test_caminho_feliz_cria_uma_vez_cada(cliente, admin):
 
 async def test_garantir_duas_vezes_nao_escreve_de_novo(cliente, admin):
     await cliente.garantir_papel(PID, EMAIL, "leitura-basica")
-    assert await cliente.garantir_papel(PID, EMAIL, "leitura-basica") == "ja_existia"
+    assert await cliente.garantir_papel(PID, EMAIL, "leitura-basica") == "ja_no_estado"
     await cliente.garantir_chat(PID, "geral", EMAIL)
-    assert await cliente.garantir_chat(PID, "geral", EMAIL) == "ja_existia"
+    assert await cliente.garantir_chat(PID, "geral", EMAIL) == "ja_no_estado"
     escritas = [c for c in registro(admin) if c["operacao"] in ("atribuir_papel", "adicionar_membro")]
     assert len(escritas) == 2
     assert "duplicado" not in efeitos(admin)

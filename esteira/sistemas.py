@@ -128,7 +128,7 @@ class ClienteSistemas:
 
     async def _espera(self, tentativa: int) -> None:
         atraso = min(self._cfg.espera_max_s, self._cfg.espera_inicial_s * (2 ** (tentativa - 1)))
-        await asyncio.sleep(atraso * random.uniform(0.8, 1.2))  # noqa: S311 (jitter, não é criptografia)
+        await asyncio.sleep(atraso * random.uniform(0.8, 1.2))  # noqa: S311  # nosec B311 (jitter, não é criptografia)
 
     # Laços genéricos de convergência
 
@@ -145,14 +145,14 @@ class ClienteSistemas:
         """Repete (verificar -> aplicar) até o sistema estar no estado desejado.
 
         `no_estado_desejado` devolve None se a consulta falhou (conta como tentativa perdida).
-        Devolve "ja_existia" quando nada precisou ser escrito e "aplicado" quando a escrita funcionou.
+        Devolve "ja_no_estado" quando nada precisou ser escrito e "aplicado" quando a escrita funcionou.
         """
         for tentativa in range(1, self._cfg.tentativas_max + 1):
             presente = await no_estado_desejado(tentativa)
             if presente:
                 if tentativa == 1:
                     log.info("recurso já no estado desejado", extra={"sistema": sistema, "recurso": recurso})
-                    return "ja_existia"
+                    return "ja_no_estado"
                 # Chegamos aqui depois de uma falha: o efeito tinha sido aplicado mesmo assim.
                 log.info(
                     "recuperado após falha: efeito já aplicado",

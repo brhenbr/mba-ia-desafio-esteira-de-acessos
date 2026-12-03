@@ -100,25 +100,25 @@ class Repositorio:
                 (json.dumps(pedido, ensure_ascii=False), agora(), pedido_id),
             )
 
+    _SQL_LER = {
+        "criados": "SELECT criados_json FROM pedidos WHERE pedido_id = ?",
+        "revogados": "SELECT revogados_json FROM pedidos WHERE pedido_id = ?",
+    }
+    _SQL_GRAVAR = {
+        "criados": "UPDATE pedidos SET criados_json = ?, atualizado_em = ? WHERE pedido_id = ?",
+        "revogados": "UPDATE pedidos SET revogados_json = ?, atualizado_em = ? WHERE pedido_id = ?",
+    }
+
     def adicionar_acessos(self, pedido_id: str, campo: str, itens: list[dict[str, Any]]) -> None:
         """Acrescenta itens a `criados` ou `revogados` sem repetir (idempotente por conteúdo)."""
-        if campo not in ("criados", "revogados"):
+        if campo not in self._SQL_LER:
             raise ValueError(campo)
-        coluna = f"{campo}_json"
         with self._lock:
-            atual = json.loads(
-                self._conn.execute(
-                    f"SELECT {coluna} FROM pedidos WHERE pedido_id = ?",  # noqa: S608 (coluna validada acima)
-                    (pedido_id,),
-                ).fetchone()[0]
-            )
+            atual = json.loads(self._conn.execute(self._SQL_LER[campo], (pedido_id,)).fetchone()[0])
             for item in itens:
                 if item not in atual:
                     atual.append(item)
-            self._conn.execute(
-                f"UPDATE pedidos SET {coluna} = ?, atualizado_em = ? WHERE pedido_id = ?",  # noqa: S608
-                (json.dumps(atual, ensure_ascii=False), agora(), pedido_id),
-            )
+            self._conn.execute(self._SQL_GRAVAR[campo], (json.dumps(atual, ensure_ascii=False), agora(), pedido_id))
 
     def obter_pedido(self, pedido_id: str) -> dict[str, Any] | None:
         with self._lock:

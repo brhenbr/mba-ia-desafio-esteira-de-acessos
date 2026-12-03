@@ -53,3 +53,35 @@ O `origin` apontava para o repositório original; troquei: `origin` agora é o f
 - 14 testes contra os sistemas reais (subprocesso) com falhas injetadas. O mais importante: `nuvem grava_e_falha` → **uma** escrita no registro (status 504), a retentativa só verifica, e `duplicado` nunca aparece.
 
 **O que aprendi.** Valores que vão para o caminho da URL (`email`, `time`, `canal`) passam por `_seguro()`: validação por regex + `quote`. Sem isso, um nome como `../admin/reset` viraria injeção de caminho.
+
+---
+
+## 2026-12-03 · Incremento 3: diretório via MCP
+
+- `esteira/diretorio.py`: cliente MCP (streamable HTTP) + `validar()`, que confere tipo, pessoa, time, cargo e nível **em código** e devolve a *primeira* falta como pergunta ao RH ("Qual é o time do Rodrigo Salles?"), uma coisa por vez.
+- Um time inexistente ("Jurídico") gera uma pergunta **diferente** da de dado ausente: cita o valor e lista as opções.
+- Desligamento: o e-mail vem do **diretório**, não é gerado (a pessoa já existe lá).
+- Teste de fronteira: `grep` automatizado garante que nenhum arquivo de `esteira/` lê o arquivo do diretório nem importa `nimbus`.
+- **Aprendizado de desempenho:** criar um `httpx.AsyncClient` por consulta custava ~1 s no Windows; agora há um cliente reutilizado. Mesmo assim cada consulta MCP leva ~0,6 s (handshake + chamada + encerramento de sessão).
+- `streamablehttp_client` está *deprecated* na `mcp` 1.30 → usei `streamable_http_client(url, http_client=...)`.
+
+## 2026-12-03 · Incremento 4 e 5: observabilidade e o workflow
+
+- **Trilha** (`repositorio.py`): tabela `trilha` com etapas nomeadas (`pedido.recebido`, `agente.extracao`, `diretorio.consulta`, `politica.calculada`, `aprovacao.decisao`, `sistema.chamada`, `conciliacao.admissao`, `modelo.chamada`, ...). Em SQLite, então sobrevive a reinício.
+- **Plugin** (`agentes.py::AuditoriaPlugin`): grava `modelo.chamada` com tokens e duração. Como o enunciado avisa, a saída do agente não chega ao plugin como saída de nó; por isso o **pedido estruturado** é gravado pelo nó `validar`, não pelo plugin.
+- **Logs JSON** com `pedido_id` e `requisicao_id` por contextvars, e chaves de API mascaradas.
+- **Workflow** (`fluxo.py`): ver [ADR-0006](decisoes/ADR-0006-topologia-do-workflow.md). Um achado útil: `LlmAgent(include_contents="none")` é essencial no ciclo de perguntas; sem isso o ADK reenviaria o histórico de sessão a cada rodada.
+- **Modelo falso** (`tests/fakes.py`): subclasse de `BaseLlm` com regras determinísticas. Permite testar o **grafo real** (paralelismo, pausas, reinício) sem gastar cota.
+- **Resultado:** 11 testes de fluxo cobrindo os passos 2–10 do avaliador, inclusive reinício da API durante a espera e `409` na resposta repetida. A reconciliação final (ler os 4 sistemas e comparar) já pegou nada de errado, mas é ela que fecha a Garantia 3.
+
+### Medição dos modelos (Incremento 6, parte 1)
+
+Ver a tabela e a decisão no [ADR-0005](decisoes/ADR-0005-modelo-gemini.md). Fato que quase passou despercebido: os `gemini-2.5-*` devolvem **404 "no longer available to new users"**. O padrão que eu tinha posto no `.env.example` estava inválido.
+
+### Incidente: `git push` recusado
+
+`push declined due to email privacy restrictions`: o e-mail do commit era o e-mail pessoal, que a conta GitHub marca como privado. Correção: `git config --local user.email <id>+<login>@users.noreply.github.com` (só no repositório, nada global) e `git commit --amend --reset-author` no commit ainda não publicado.
+
+### Incidente: processo de desenvolvimento travando o `uv`
+
+Um `uv run nimbus-diretorio` deixado em segundo plano segurou o `.exe` e fez o `uv run` seguinte falhar (`os error 32`, arquivo em uso). Lição: serviços de apoio de desenvolvimento devem ser encerrados antes de `uv sync`/`uv run` que reinstalem o projeto. Os testes não têm esse problema porque sobem os serviços como `python -c` (sem usar o `.exe`).

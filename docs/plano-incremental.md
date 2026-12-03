@@ -8,11 +8,11 @@ O backlog está ordenado por **risco técnico primeiro** (o que mais pode invali
 | 0 | Fundação | `uv sync` ok, ADK fixado, `.env.example`, docs, CI, spike do ADK | feito |
 | 1 | Núcleo determinístico | Política em código + geração de e-mail, com testes | feito |
 | 2 | Resiliência dos sistemas | Clientes idempotentes; nenhuma chamada `duplicado` sob falhas | feito |
-| 3 | Diretório via MCP | Cliente MCP + validação de time/cargo/nível/pessoa | a fazer |
-| 4 | Trilha e observabilidade | Trilha em SQLite, logs JSON, métricas | parcial (repositório e logs prontos) |
-| 5 | Workflow ADK | Grafo com paralelismo, aprovação e desligamento (modelo simulado) | a fazer |
-| 6 | Agente Gemini real | Extração estruturada; escolha de modelo por medição | a fazer |
-| 7 | API | Contrato completo, `409`, retomada pós-reinício | a fazer |
+| 3 | Diretório via MCP | Cliente MCP + validação de time/cargo/nível/pessoa | feito |
+| 4 | Trilha e observabilidade | Trilha em SQLite, logs JSON, plugin do modelo, métricas | feito |
+| 5 | Workflow ADK | Grafo com paralelismo, aprovação e desligamento (modelo falso) | feito |
+| 6 | Agente Gemini real | Extração estruturada; escolha de modelo por medição | modelo escolhido; teste e2e real a fazer |
+| 7 | API | Contrato completo, `409`, retomada pós-reinício | código pronto; testes de contrato a fazer |
 | 8 | Fluxo do avaliador | Script que roda os 12 passos e confere cada critério | a fazer |
 | 9 | Endurecimento | Segurança, revisão final, README final | a fazer |
 

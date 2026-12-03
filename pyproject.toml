@@ -9,17 +9,24 @@ dependencies = [
     "mcp>=1.20,<2",
     "pydantic",
     "httpx",
+    "google-adk==2.15.1",
+    "python-dotenv",
 ]
 
 [dependency-groups]
 dev = [
     "pytest",
+    "pytest-asyncio",
+    "ruff",
+    "bandit",
 ]
 
 [project.scripts]
 nimbus-sistemas = "nimbus.sistemas:main"
 nimbus-diretorio = "nimbus.diretorio_mcp:main"
 nimbus-verificar = "nimbus.verificar:main"
+esteira-api = "esteira.api:main"
+esteira-avaliador = "esteira.avaliador:main"
 
 [build-system]
 requires = ["uv_build"]
@@ -27,6 +34,27 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
+module-name = ["nimbus", "esteira"]
 
 [tool.pytest.ini_options]
-testpaths = ["testes"]
+testpaths = ["testes", "tests"]
+asyncio_mode = "auto"
+markers = [
+    "integracao: precisa dos servicos da Nimbus no ar",
+    "llm: chama o modelo Gemini de verdade (consome cota)",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["nimbus", "testes", "dados"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+
+[tool.bandit]
+exclude_dirs = ["nimbus", "testes", "tests", ".venv"]

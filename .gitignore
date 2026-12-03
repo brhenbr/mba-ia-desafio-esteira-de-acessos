@@ -7,3 +7,6 @@ var/
 *.db-shm
 .pytest_cache/
 .ruff_cache/
+
+# material do curso, local
+Descricao Projeto.pdf

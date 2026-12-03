@@ -10,7 +10,7 @@ Para quem vai **usar** a esteira (RH, gestores, quem opera) ou **avaliar** cená
 | **Gestor do time** | Aprova ou recusa acessos sensíveis (a pendência diz quem é). |
 | **Operação** | Acompanha trilha, logs e métricas. |
 
-Não há autenticação (fora do escopo): quem chama a API é o RH, e a resposta do gestor chega pela mesma rota.
+Por padrão não há autenticação (fora do escopo do enunciado): quem chama a API é o RH, e a resposta do gestor chega pela mesma rota. Se `ESTEIRA_API_KEY` estiver definida no `.env`, envie `-H "X-API-Key: <valor>"` em todas as chamadas (exceto `/saude`); sem ele a resposta é `401` ([ADR-0008](decisoes/ADR-0008-autenticacao-opcional-por-chave.md)). A chave não distingue RH de gestor.
 
 ## 2. Tour rápido (curl)
 

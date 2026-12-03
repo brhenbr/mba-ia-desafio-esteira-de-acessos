@@ -11,6 +11,7 @@ Sobe com `uv run esteira-api` em http://localhost:8000.
 
 from __future__ import annotations
 
+import hmac
 import time
 import uuid
 from collections.abc import AsyncIterator
@@ -66,12 +67,22 @@ def criar_app(config: Config | None = None, *, esteira: Esteira | None = None) -
         lifespan=ciclo_de_vida,
     )
 
+    def _nao_autorizado(request: Request) -> bool:
+        """Autenticação opt-in: só vale se ESTEIRA_API_KEY estiver definida. /saude fica aberta."""
+        if not config.api_chave or request.url.path == "/saude":
+            return False
+        enviada = request.headers.get("x-api-key", "")
+        return not hmac.compare_digest(enviada.encode(), config.api_chave.encode())
+
     @app.middleware("http")
     async def correlacao(request: Request, chamar: Any) -> Response:
         requisicao_id_ctx.set(request.headers.get("x-request-id") or uuid.uuid4().hex[:12])
         pedido_id_ctx.set(None)
         inicio = time.perf_counter()
-        resposta = await chamar(request)
+        if _nao_autorizado(request):
+            resposta = JSONResponse(status_code=401, content={"erro": "chave de API ausente ou inválida"})
+        else:
+            resposta = await chamar(request)
         resposta.headers["x-request-id"] = requisicao_id_ctx.get() or ""
         log.info(
             "requisição",

@@ -103,3 +103,35 @@ def test_injecao_no_texto_nao_vira_acesso(cliente, admin):
     estado = admin.get("/admin/estado", params={"email": "lucas.lima@nimbus.dev"}).json()
     assert "infraestrutura" not in estado["times_github"]
     assert "deploy-producao" not in [p["papel"] for p in estado["papeis_nuvem"]]
+
+
+# Autenticação opt-in (ESTEIRA_API_KEY): desligada por padrão para não quebrar o contrato do avaliador.
+
+
+@pytest.fixture
+def cliente_protegido(config, admin):
+    from dataclasses import replace
+
+    protegida = replace(config, api_chave="chave-de-teste")
+    with TestClient(criar_app(protegida, esteira=criar_esteira(protegida, modelo=ModeloFalso()))) as c:
+        yield c
+
+
+def test_sem_chave_configurada_a_api_fica_aberta(cliente):
+    assert cliente.get("/pedidos/inexistente").status_code == 404  # chegou à rota, não foi barrado
+
+
+def test_com_chave_configurada_pedido_sem_cabecalho_da_401(cliente_protegido):
+    r = cliente_protegido.post("/pedidos", json={"texto": "Desligamento do Marcos Vieira."})
+    assert r.status_code == 401 and "x-request-id" in r.headers
+    assert cliente_protegido.get("/pedidos/x/trilha").status_code == 401
+    assert cliente_protegido.get("/metricas").status_code == 401
+
+
+def test_chave_errada_da_401_e_certa_passa(cliente_protegido):
+    assert cliente_protegido.get("/pedidos/x", headers={"X-API-Key": "errada"}).status_code == 401
+    assert cliente_protegido.get("/pedidos/x", headers={"X-API-Key": "chave-de-teste"}).status_code == 404
+
+
+def test_saude_continua_aberta_mesmo_protegida(cliente_protegido):
+    assert cliente_protegido.get("/saude").status_code == 200

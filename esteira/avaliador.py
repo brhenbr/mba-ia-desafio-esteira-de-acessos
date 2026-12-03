@@ -30,6 +30,12 @@ LEITURAS = ("listar_contas", "listar_membros", "listar_atribuicoes")
 COMMIT_BASE = "9acdff9"
 
 
+def _cabecalhos_api() -> dict[str, str]:
+    """Se a API foi protegida com ESTEIRA_API_KEY, o avaliador envia a chave."""
+    chave = os.environ.get("ESTEIRA_API_KEY")
+    return {"X-API-Key": chave} if chave else {}
+
+
 class Relatorio:
     def __init__(self) -> None:
         self.resultados: list[tuple[str, bool, str]] = []
@@ -76,7 +82,7 @@ class Avaliador:
         self.rel = Relatorio()
         self.procs: list[subprocess.Popen[bytes]] = []
         self.api_proc: subprocess.Popen[bytes] | None = None
-        self.http = httpx.Client(timeout=300)
+        self.http = httpx.Client(timeout=300, headers=_cabecalhos_api())
         self.ids: dict[str, str] = {}
 
     # Infraestrutura

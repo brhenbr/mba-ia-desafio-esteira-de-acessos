@@ -84,6 +84,7 @@ def config(nimbus_no_ar: dict[str, str], tmp_path: Path) -> Config:
         diretorio_mcp_url=nimbus_no_ar["mcp"],
         db_caminho=tmp_path / "esteira.db",
         log_arquivo=None,
+        api_chave=None,
         tentativas_max=8,
         espera_inicial_s=0.01,
         espera_max_s=0.05,

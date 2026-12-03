@@ -1,0 +1,83 @@
+  subindo nimbus-sistemas...
+  subindo nimbus-diretorio...
+  subindo a API...
+
+Passo 1
+    [OK   ] estado inicial do Marcos tem e-mail e acessos
+
+Passo 2
+    [OK   ] POST /pedidos -> 201 (Admissão da Carla Mendes, engenheira de ...)
+    [OK   ] conclui sem pendência
+    [OK   ] verificador da Carla sai com 0
+    [OK   ] chamadas a sistemas diferentes com intervalos sobrepostos
+
+Passo 3
+    [OK   ] POST /pedidos -> 201 (Admissão do Rodrigo Salles como analista...)
+    [OK   ] aguardando_resposta / dado_faltante
+    [OK   ] nenhum acesso do Rodrigo
+
+Passo 4
+    [OK   ] POST respostas -> 200
+    [OK   ] time inexistente: continua esperando
+    [OK   ] nada criado
+    [OK   ] POST respostas -> 200
+    [OK   ] conclui
+    [OK   ] verificador do Rodrigo sai com 0
+
+Passo 5
+    [OK   ] POST /pedidos -> 201 (Admissão da Beatriz Nunes, engenheira de...)
+    [OK   ] aguardando_resposta / aprovacao
+    [OK   ] pendência identifica Sofia Arantes
+    [OK   ] não sensíveis já existem
+    [OK   ] infraestrutura e deploy-producao ainda não
+
+Passo 6
+    [OK   ] POST respostas -> 200
+    [OK   ] conclui
+    [OK   ] verificador da Beatriz (--sem-sensiveis) sai com 0
+
+Passo 7
+    [OK   ] POST /pedidos -> 201 (Admissão do Tiago Prado, engenheiro de s...)
+    [OK   ] pendência de aprovação
+  (Ctrl+C na API e sobe de novo)
+  subindo a API...
+    [OK   ] depois do reinício a pendência continua
+    [OK   ] POST respostas -> 200
+    [OK   ] verificador do Tiago sai com 0
+    [OK   ] POST respostas -> 409
+    [OK   ] resposta repetida não muda nada
+
+Passo 8
+    [OK   ] POST /pedidos -> 201 (Admissão da Renata Duarte, analista de p...)
+    [OK   ] conclui
+    [OK   ] verificador da Renata sai com 0
+    [OK   ] um registro por canal e uma atribuição por papel
+    [OK   ] nenhuma chamada com efeito duplicado
+
+Passo 9
+    [OK   ] POST /pedidos -> 201 (Desligamento do Marcos Vieira, último di...)
+    [OK   ] conclui
+    [OK   ] verificador do Marcos (--desligado) sai com 0
+    [OK   ] acessos da Priscila intactos
+
+Passo 10
+    [OK   ] POST /pedidos -> 201 (Desligamento da Priscila Alencar....)
+    [OK   ] conclui
+    [OK   ] verificador da Priscila (--desligado) sai com 0
+
+Passo 11
+    [OK   ] GET trilha -> 200
+    [OK   ] trilha traz agente.extracao
+    [OK   ] trilha traz pedido.estruturado
+    [OK   ] trilha traz aprovacao.decisao
+    [OK   ] trilha traz sistema.chamada
+    [OK   ] var/diretorio-consultas.log tem consultas
+
+Passo 12
+    [OK   ] dados/, nimbus/ e testes/ idênticos ao repositório base
+    [OK   ] ADK com versão exata fixada
+    [OK   ] .env não está versionado
+    [OK   ] nenhuma chave de API versionada
+    [OK   ] .env.example versionado
+
+52/52 verificações OK

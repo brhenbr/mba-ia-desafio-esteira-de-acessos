@@ -26,6 +26,7 @@ class Config:
     espera_inicial_s: float
     espera_max_s: float
     timeout_http_s: float
+    api_chave: str | None = None  # autenticação opt-in da API (ESTEIRA_API_KEY); None = desligada
 
     @property
     def chave_api_presente(self) -> bool:
@@ -49,11 +50,12 @@ def carregar_config() -> Config:
         db_caminho=_caminho(env("ESTEIRA_DB", "var/esteira.db")),
         host=env("ESTEIRA_HOST", "127.0.0.1"),
         porta=int(env("ESTEIRA_PORTA", "8000")),
-        modelo=env("ESTEIRA_MODELO", "gemini-2.5-flash"),
+        modelo=env("ESTEIRA_MODELO", "gemini-3.5-flash-lite"),
         log_nivel=env("ESTEIRA_LOG_NIVEL", "INFO").upper(),
         log_arquivo=_caminho(log_arquivo) if log_arquivo else None,
         tentativas_max=int(env("ESTEIRA_TENTATIVAS_MAX", "8")),
         espera_inicial_s=float(env("ESTEIRA_ESPERA_INICIAL_S", "0.3")),
         espera_max_s=float(env("ESTEIRA_ESPERA_MAX_S", "3.0")),
         timeout_http_s=float(env("ESTEIRA_TIMEOUT_HTTP_S", "10")),
+        api_chave=env("ESTEIRA_API_KEY") or None,
     )

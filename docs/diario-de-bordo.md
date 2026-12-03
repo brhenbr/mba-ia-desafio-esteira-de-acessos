@@ -118,7 +118,18 @@ Custo por rodada: centavos. As 9 chamadas vêm de 7 pedidos + 2 rodadas extras d
 3. O benchmark de modelos: modelos "flash" cheios gastaram ~6× mais tokens de saída que os "lite" sem acertar mais.
 
 **Limitações conhecidas (honestas).**
-- Sem autenticação: qualquer cliente que saiba o `pendencia_id` responde a aprovação (fora do escopo do enunciado; ver `observabilidade-e-seguranca.md`).
+- Sem identidade por pessoa: quem alcançar a API e souber o `pendencia_id` responde a aprovação (fora do escopo do enunciado). Há uma chave de API **opcional** (Incremento 8, ADR-0008) que protege o acesso, mas não distingue RH de gestor.
 - Reinício **durante** a criação de acessos não é tratado (também fora do escopo): o pedido ficaria `processando`. A idempotência permitiria reprocessar, mas não há varredura de retomada.
 - Dois pedidos simultâneos para a mesma pessoa não são serializados entre si (o enunciado garante um pedido por vez).
 - `ESTEIRA_TENTATIVAS_MAX=8` com backoff até 3 s: um sistema fora do ar por mais de ~20 s esgota as tentativas internas; o ADK ainda repete o nó 3× (≈ 1 minuto no total), e depois o pedido vira `falhou` com o motivo na trilha.
+
+## Incremento 8 · Revisão pós-entrega (2026-12-03)
+
+Depois da entrega funcional, o dono do projeto fez perguntas que expuseram lacunas. O que mudou:
+
+- **Bug achado:** o modelo padrão em `config.py` ainda era `gemini-2.5-flash` (404 para contas novas). Eu tinha corrigido só o `.env.example` e dito que estava corrigido. Agora o padrão é `gemini-3.5-flash-lite`. Só afetaria quem rodasse sem `ESTEIRA_MODELO` definido.
+- **Histórico do Git reescrito:** o `Descricao Projeto.pdf` (material local, publicado por engano num `git add -A`) foi removido de todos os commits e do `origin/main` (`--force-with-lease`). Pastas `dados/`, `nimbus/` e `testes/` conferidas contra o repositório base: idênticas.
+- **Lacuna de documentação:** não havia registro de testes, casos de uso nem evidências, nem documento da política de aprovação. Criados [testes/plano-e-evidencias.md](testes/plano-e-evidencias.md) (89 testes passando e 52/52 do avaliador, com saídas em `testes/evidencias/`) e [politica-de-aprovacao.md](politica-de-aprovacao.md).
+- **Revisão de código:** [revisao-de-codigo.md](revisao-de-codigo.md), com 8 achados de gravidade baixa a média, nenhum afetando o aceite.
+- **Autenticação opcional:** [ADR-0008](decisoes/ADR-0008-autenticacao-opcional-por-chave.md). Desligada por padrão porque o avaliador chama a API sem cabeçalho; torná-la obrigatória reprovaria a entrega.
+- **Lição:** "funciona" e "está documentado e provado" são entregas diferentes. A primeira versão do diário contava 85 testes; eram 75 do projeto + 10 do repositório base (hoje 79 + 10 = 89).

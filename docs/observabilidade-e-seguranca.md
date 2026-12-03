@@ -53,7 +53,7 @@ O `AuditoriaPlugin` registra tokens e duração de cada chamada (`modelo.chamada
 
 ### Fora de escopo (conscientemente)
 
-Autenticação/autorização da API (o enunciado a exclui; num ambiente real, a resposta do gestor **precisaria** de identidade verificada: hoje qualquer cliente que conheça o `pendencia_id` pode responder), criptografia em repouso do SQLite e rotação de segredos. Estão listados aqui para não parecerem esquecimento.
+Identidade por pessoa na API (o enunciado exclui autenticação; num ambiente real, a resposta do gestor **precisaria** de identidade verificada: hoje, quem alcançar a API e conhecer o `pendencia_id` pode responder). Existe uma **chave de API opcional** (`ESTEIRA_API_KEY`, [ADR-0008](decisoes/ADR-0008-autenticacao-opcional-por-chave.md)), desligada por padrão para não quebrar o contrato; ela protege o acesso, não distingue RH de gestor. Também ficam de fora: criptografia em repouso do SQLite e rotação de segredos. Estão listados aqui para não parecerem esquecimento.
 
 ### Verificações automáticas
 

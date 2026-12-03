@@ -9,6 +9,9 @@ Um pedido do RH em texto livre vira **exatamente** os acessos previstos na polí
 - ▶️ Quer rodar? → [Como rodar](#como-rodar)
 - 📖 Quer usar a API? → [docs/manual-do-usuario.md](docs/manual-do-usuario.md)
 - 🧭 Quer a história e o porquê das escolhas? → [docs/diario-de-bordo.md](docs/diario-de-bordo.md) e [docs/decisoes/](docs/decisoes/)
+- ✅ Quer ver o que foi testado e as evidências? → [docs/testes/plano-e-evidencias.md](docs/testes/plano-e-evidencias.md)
+- 🛡️ Quer saber quem aprova o quê? → [docs/politica-de-aprovacao.md](docs/politica-de-aprovacao.md)
+- 🔍 Revisão de código e desenho → [docs/revisao-de-codigo.md](docs/revisao-de-codigo.md)
 - 📜 Enunciado original do desafio: [docs/enunciado-do-desafio.md](docs/enunciado-do-desafio.md)
 
 ---
@@ -140,6 +143,7 @@ uv sync
 | `ESTEIRA_HOST` / `ESTEIRA_PORTA` | `127.0.0.1` / `8000` | Onde a API escuta. |
 | `ESTEIRA_DB` | `var/esteira.db` | Banco de negócio (a sessão do ADK fica em `var/sessoes.db`). |
 | `ESTEIRA_LOG_NIVEL` | `INFO` | Nível dos logs JSON. |
+| `ESTEIRA_API_KEY` | (vazio = desligada) | Opcional. Se definida, toda rota exceto `/saude` exige `X-API-Key` ([ADR-0008](docs/decisoes/ADR-0008-autenticacao-opcional-por-chave.md)). |
 
 ### Subir (três terminais, a partir da raiz)
 

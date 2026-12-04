@@ -13,7 +13,7 @@ Revisão feita após a entrega funcional (52/52 no avaliador), lendo `servico.py
 | Testabilidade | `Dependencias` e `criar_app(config, esteira=...)` permitem injetar modelo falso; o grafo real é testado sem gastar cota. |
 | Segurança básica | SQL parametrizado, `_seguro()` nos caminhos, segredos mascarados, limites de tamanho, bind em `127.0.0.1`. |
 | Rastreabilidade das decisões | 8 ADRs, diário de bordo, documentos de arquitetura, política e testes. |
-| Qualidade automatizada | `ruff` e `bandit` limpos, dependências travadas em `uv.lock`, CI configurado. |
+| Qualidade automatizada | `ruff` e `bandit` limpos, dependências travadas em `uv.lock`, workflow de CI incluído (não executado no fork). |
 
 ## 2. Achados
 
@@ -27,8 +27,8 @@ Gravidade: **M** média, **B** baixa. Nenhum afeta os critérios de aceite do en
 | R4 | B | Entre `fechar_pendencia` (commit) e a retomada do workflow há uma janela. Se a API cair aí, a pendência fica fechada e o pedido em `processando`, sem retomar. | Fora do escopo do enunciado (só testa reinício **esperando** resposta humana), mas é o mesmo tipo de lacuna do reinício durante o provisionamento. | Documentado; a correção seria uma varredura de retomada na subida da API. |
 | R5 | B | Se um nó `prov_*`/`rev_*` esgotar as tentativas internas (8) e o ADK o reexecutar, itens já removidos na rodada anterior aparecem como `ja_no_estado` e podem faltar em `acessos.revogados`. O **estado dos sistemas continua correto** (a conciliação final o confere); só o relatório de revogados fica incompleto. | Auditoria incompleta num caso raro (sistema fora do ar por mais de ~20 s). Dentro de uma mesma chamada, a recuperação após `504` é contada corretamente. | Documentado. A trilha (`sistema.chamada`) continua tendo todas as chamadas. |
 | R6 | B | Sem paginação nem limite de taxa em `/metricas` e na trilha. | Irrelevante no volume do desafio. | Documentado. Com a chave de API ativa (ADR-0008), `/metricas` fica protegida. |
-| R7 | B | Tipagem frouxa em pontos de fronteira (`Any` em `Dependencias.modelo`, contexto do ADK). Não há `mypy` no CI. | Erros de tipo só aparecem em teste. | Documentado. |
-| R8 | B | O CI roda `ruff check`, mas não `ruff format --check`; `avaliador.py` tem linhas longas. | Estilo. | Documentado; `avaliador.py` é ferramenta, fora do bandit. |
+| R7 | B | Tipagem frouxa em pontos de fronteira (`Any` em `Dependencias.modelo`, contexto do ADK). Não há `mypy` no workflow de CI. | Erros de tipo só aparecem em teste. | Documentado. |
+| R8 | B | O workflow de CI roda `ruff check`, mas não `ruff format --check`; `avaliador.py` tem linhas longas. | Estilo. | Documentado; `avaliador.py` é ferramenta, fora do bandit. |
 
 ## 3. Veredito
 

@@ -110,7 +110,7 @@ Custo por rodada: centavos. As 9 chamadas vêm de 7 pedidos + 2 rodadas extras d
 **Decisões de endurecimento.**
 - Retry de rede do Gemini (`HttpRetryOptions`, 4 tentativas) para 429/503/timeout não derrubarem o pedido.
 - `bandit` zerado: troquei `assert` por exceções explícitas e f-strings SQL por SQL constante (o risco era nulo, mas o achado sumiu e o código ficou mais claro). O `avaliador.py` fica fora do bandit por ser ferramenta de teste.
-- CI no GitHub (`.github/workflows/ci.yml`): ruff + bandit + pytest (sem chamar o modelo).
+- Workflow de CI (`.github/workflows/ci.yml`): ruff + bandit + pytest (sem chamar o modelo). **Incluído, mas nunca executado no fork** (Actions desligado e fora do escopo do enunciado); as mesmas verificações foram rodadas localmente.
 
 **Para estudar depois, o que mais ensina:**
 1. `docs/arquitetura.md` seção 4 (a nuvem que "grava e falha") e o teste `test_nuvem_grava_e_falha_nao_duplica`: é a Garantia 3 em 20 linhas.
@@ -133,3 +133,9 @@ Depois da entrega funcional, o dono do projeto fez perguntas que expuseram lacun
 - **Revisão de código:** [revisao-de-codigo.md](revisao-de-codigo.md), com 8 achados de gravidade baixa a média, nenhum afetando o aceite.
 - **Autenticação opcional:** [ADR-0008](decisoes/ADR-0008-autenticacao-opcional-por-chave.md). Desligada por padrão porque o avaliador chama a API sem cabeçalho; torná-la obrigatória reprovaria a entrega.
 - **Lição:** "funciona" e "está documentado e provado" são entregas diferentes. A primeira versão do diário contava 85 testes; eram 75 do projeto + 10 do repositório base (hoje 79 + 10 = 89).
+
+## Encerramento do projeto
+
+- **UAT aprovado** pelo dono do projeto, com base em [testes/plano-e-evidencias.md](testes/plano-e-evidencias.md): suíte com 89 testes passando, avaliador 52/52 e extração com modelo real 12/12 em dois modelos.
+- **CI:** o workflow fica no repositório como incluído e não executado; o dono não pretende ativar o Actions, que está fora do escopo do enunciado.
+- **Pendências aceitas, fora de escopo:** identidade por pessoa na aprovação, reinício durante o provisionamento e os achados R1 a R8 da [revisão de código](revisao-de-codigo.md).

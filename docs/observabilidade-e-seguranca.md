@@ -49,7 +49,7 @@ O `AuditoriaPlugin` registra tokens e duração de cada chamada (`modelo.chamada
 | **Payload gigante** | `texto` limitado a 2000 caracteres, resposta a 1000. | `api.py`, `servico.py` |
 | **Exposição de rede** | API escuta em `127.0.0.1` por padrão. | `config.py` |
 | **Dado pessoal em log** | Os logs levam ids, sistemas, status. O texto do pedido fica só na trilha (que é o registro de auditoria). | `servico.py` |
-| **Dependências** | Versão do ADK fixada, `uv.lock` versionado; `bandit` e `ruff` no CI. | `pyproject.toml`, `.github/workflows/ci.yml` |
+| **Dependências** | Versão do ADK fixada, `uv.lock` versionado; `bandit` e `ruff` (rodados localmente; o workflow de CI está incluído, mas não foi executado no fork). | `pyproject.toml`, `.github/workflows/ci.yml` |
 
 ### Fora de escopo (conscientemente)
 

@@ -2,7 +2,7 @@
 
 Este documento responde a três perguntas: **o que foi testado**, **contra qual requisito** e **qual é a prova**. Cada requisito do enunciado aponta para um caso de uso, um teste e uma evidência reproduzível.
 
-> **Transparência.** Os testes automatizados estão fora do escopo do enunciado; eles existem porque o projeto pediu rigor. O UAT abaixo foi **executado de forma automatizada** pelo avaliador (que reproduz o fluxo oficial). Não houve homologação por pessoas reais (RH, gestor, segurança): a coluna "Aceite humano" fica em aberto para quem validar.
+> **Transparência.** Os testes automatizados estão fora do escopo do enunciado; eles existem porque o projeto pediu rigor. O UAT abaixo foi **executado de forma automatizada** pelo avaliador (que reproduz o fluxo oficial). O aceite foi dado pelo dono do projeto (ver a seção 2); não houve homologação separada por RH, gestor e segurança.
 
 ## 1. Pirâmide de testes
 
@@ -50,7 +50,7 @@ Atores: **RH** (abre e responde dados), **Gestor** (aprova), **Segurança** (pol
 | UC-14 | Resposta inválida (`"sim"`) é rejeitada e não consome a pendência | Gestor | 422; pendência continua aberta | – | `test_api::test_resposta_com_formato_errado_da_422_e_nao_consome_a_pendencia` | ✅ |
 | UC-15 | API protegida por chave opcional | Plataforma | sem chave configurada a API é aberta; com chave, 401 sem cabeçalho; `/saude` aberta | – | `test_api.py` (4 casos de autenticação) | ✅ |
 
-**Aceite humano (UAT com pessoas):** pendente para todos os casos. Sugestão: o RH executar UC-01 a UC-03, um gestor UC-04 a UC-06 e Segurança UC-09 a UC-11, seguindo o [manual do usuário](../manual-do-usuario.md).
+**Aceite humano (UAT): aprovado pelo dono do projeto** ao final da entrega, com base nos casos e nas evidências deste documento. É um aceite único do dono do projeto; não houve homologação separada por RH, gestor e Segurança. Para fazê-la, seguir o [manual do usuário](../manual-do-usuario.md): RH nos casos UC-01 a UC-03, gestor em UC-04 a UC-06, Segurança em UC-09 a UC-11.
 
 ## 3. Rastreabilidade: regras de negócio → testes
 
@@ -88,5 +88,5 @@ uv run ruff check esteira tests && uv run bandit -q -c pyproject.toml -r esteira
 
 - Sem teste de carga nem de concorrência (o enunciado garante um pedido por vez).
 - Sem teste de reinício **durante** a criação dos acessos (fora de escopo do enunciado).
-- O UAT foi automatizado; falta o aceite humano descrito acima.
+- O UAT foi executado de forma automatizada e aceito pelo dono do projeto; não houve homologação por papel (RH, gestor, Segurança).
 - A cobertura de código não é medida (as garantias são provadas por cenário, não por linha).

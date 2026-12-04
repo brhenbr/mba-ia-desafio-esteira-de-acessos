@@ -1,0 +1,28 @@
+=== modelo: gemini-3.5-flash-lite (2026-12-04T00:00:11Z) ===
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o da Carla Mendes, engenheir] PASSED [  8%]
+tests/test_extracao_llm.py::test_extracao[Oi! Vamos contratar a Fernanda Lima] PASSED [ 16%]
+tests/test_extracao_llm.py::test_extracao[Favor criar os acessos do novo anal] PASSED [ 25%]
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o do Jo\xe3o Alves, engenheiro ] PASSED [ 33%]
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o do Rodrigo Salles como ana] PASSED [ 41%]
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o da Ana Reis, astronauta s\xea] PASSED [ 50%]
+tests/test_extracao_llm.py::test_extracao[Desligamento do Marcos Vieira, \xfalti] PASSED [ 58%]
+tests/test_extracao_llm.py::test_extracao[Desligar a Priscila Alencar hoje, p] PASSED [ 66%]
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o do Lucas Lima, engenheiro ] PASSED [ 75%]
+tests/test_extracao_llm.py::test_extracao[Preciso de acesso para algu\xe9m novo.] PASSED [ 83%]
+tests/test_extracao_llm.py::test_conversa_com_resposta_do_rh_consolida PASSED [ 91%]
+tests/test_extracao_llm.py::test_time_inexistente_nao_vira_chute PASSED  [100%]
+============================= 12 passed in 45.33s =============================
+=== modelo: gemini-3.1-flash-lite (2026-12-04T00:01:04Z) ===
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o da Carla Mendes, engenheir] PASSED [  8%]
+tests/test_extracao_llm.py::test_extracao[Oi! Vamos contratar a Fernanda Lima] PASSED [ 16%]
+tests/test_extracao_llm.py::test_extracao[Favor criar os acessos do novo anal] PASSED [ 25%]
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o do Jo\xe3o Alves, engenheiro ] PASSED [ 33%]
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o do Rodrigo Salles como ana] PASSED [ 41%]
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o da Ana Reis, astronauta s\xea] PASSED [ 50%]
+tests/test_extracao_llm.py::test_extracao[Desligamento do Marcos Vieira, \xfalti] PASSED [ 58%]
+tests/test_extracao_llm.py::test_extracao[Desligar a Priscila Alencar hoje, p] PASSED [ 66%]
+tests/test_extracao_llm.py::test_extracao[Admiss\xe3o do Lucas Lima, engenheiro ] PASSED [ 75%]
+tests/test_extracao_llm.py::test_extracao[Preciso de acesso para algu\xe9m novo.] PASSED [ 83%]
+tests/test_extracao_llm.py::test_conversa_com_resposta_do_rh_consolida PASSED [ 91%]
+tests/test_extracao_llm.py::test_time_inexistente_nao_vira_chute PASSED  [100%]
+============================= 12 passed in 51.92s =============================

@@ -67,12 +67,14 @@ Atores: **RH** (abre e responde dados), **Gestor** (aprova), **Segurança** (pol
 
 | Evidência | Arquivo | Conteúdo |
 |-----------|---------|----------|
-| Suíte automatizada | [evidencias/pytest-suite.txt](evidencias/pytest-suite.txt) | `89 passed, 12 skipped` (os 12 são os de LLM real, opt-in) |
+| Suíte automatizada | [evidencias/pytest-suite.txt](evidencias/pytest-suite.txt) | `89 passed, 12 skipped` (os 12 são os de LLM real, opt-in, evidenciados na linha seguinte) |
 | E2E / UAT completo | [evidencias/avaliador-e2e.txt](evidencias/avaliador-e2e.txt) | 12 passos, **52/52 verificações OK**, com Gemini real |
 
 Das 89 aprovadas, 79 são deste projeto e 10 são do repositório base (`testes/`).
 
-Os 12 testes de extração com modelo real **não foram reexecutados nesta data** (gastam cota). Foram executados antes, 12/12 em `gemini-3.5-flash-lite` e 12/12 em `gemini-3.1-flash-lite` (ver [diário de bordo](../diario-de-bordo.md)). Para reproduzir: `ESTEIRA_TESTE_LLM=1 uv run pytest tests/test_extracao_llm.py`.
+| Extração com modelo real | [evidencias/extracao-llm-real.txt](evidencias/extracao-llm-real.txt) | 12/12 em `gemini-3.5-flash-lite` (45 s) e 12/12 em `gemini-3.1-flash-lite` (52 s), executados em 2026-12-04 (UTC), com `ESTEIRA_TESTE_LLM=1` e `ESTEIRA_MODELO` definido em cada rodada |
+
+Os 12 casos cobrem variações de redação, nome parcial, cargo inexistente, pedido vago, texto hostil, conversa com resposta do RH e time inexistente que não vira chute. Para reproduzir: `ESTEIRA_TESTE_LLM=1 uv run pytest tests/test_extracao_llm.py`.
 
 ### Como reproduzir tudo
 

@@ -17,7 +17,16 @@ Passo 3
     [OK   ] nenhum acesso do Rodrigo
 
 Passo 4
-    [OK   ] POST respostas -> 200
+    [OK   ] POST respostas -> 200Ta. ficou alguma pendencia sobre o q é pedido no enunciado?
+-Achei q vc executou tudo mto rapido.
+-onde estao os testes E2E e o UAT? Nao vi nenhum documento registrando os testes e os casos usos, bem como as evidencias.
+- sobre forcar o push pra remover o enunciado, vc pode fazer
+- a organizacao do app q vc desenvolvou segue boas praticas de codificacao e desenho?
+- sobre as politicas de aprovacao, eu nao vi nenhum documento falando sobre. Nao precisaria ser um documento essas politicias? eu nao sei se entend direito, mas pelo enunciado, parecia ser algo q precisaria ser registrado. me diga como fez
+- e sobre a part de aprovacao humana, como resolveu e testou?
+- as limitacoes q vc apontou, sao itens q podem gerar problemas na aprovacao final?
+- especialmente a parte de autentitacao. Isso nao é um requisito da aplicacao tbm? Se nao for, qual o custo de desenvolver isso? (se for um esfoçor baixo, pq nao fazer)?
+
     [OK   ] time inexistente: continua esperando
     [OK   ] nada criado
     [OK   ] POST respostas -> 200
